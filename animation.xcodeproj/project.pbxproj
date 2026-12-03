@@ -492,6 +492,7 @@
 		96E948F22D8B8A5000B257B4 /* AnimatedSpinnerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96E948F12D8B8A5000B257B4 /* AnimatedSpinnerView.swift */; };
 		96E948F42D8B8C0D00B257B4 /* SpinnerButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96E948F32D8B8C0D00B257B4 /* SpinnerButton.swift */; };
 		96EBF5E12BD793B400FDD20D /* ColorModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96EBF5E02BD793B400FDD20D /* ColorModel.swift */; };
+		96EF7ABC30C2117A008D130C /* NativeSliderIOS27.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96EF7ABB30C2116D008D130C /* NativeSliderIOS27.swift */; };
 		96F0A6BA2E963F1D000B572E /* Dummies.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0EA1752DEBBAB000C62391 /* Dummies.swift */; };
 		96F1A4C6301D36D900503502 /* SiriBubbleTextField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96F1A4C5301D36CB00503502 /* SiriBubbleTextField.swift */; };
 		96F7CF892EBE9D5D00C99DCD /* AnimatedBottomSearchBarDemoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96F7CF882EBE9D5D00C99DCD /* AnimatedBottomSearchBarDemoView.swift */; };
@@ -1036,6 +1037,7 @@
 		96E948F32D8B8C0D00B257B4 /* SpinnerButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpinnerButton.swift; sourceTree = "<group>"; };
 		96EACD142BAF7E6C0056A012 /* UniversalAlert.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UniversalAlert.swift; sourceTree = "<group>"; };
 		96EBF5E02BD793B400FDD20D /* ColorModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorModel.swift; sourceTree = "<group>"; };
+		96EF7ABB30C2116D008D130C /* NativeSliderIOS27.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeSliderIOS27.swift; sourceTree = "<group>"; };
 		96F1A4C5301D36CB00503502 /* SiriBubbleTextField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SiriBubbleTextField.swift; sourceTree = "<group>"; };
 		96F7CF882EBE9D5D00C99DCD /* AnimatedBottomSearchBarDemoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnimatedBottomSearchBarDemoView.swift; sourceTree = "<group>"; };
 		96F9A6EC2B9FACE100FD6900 /* CustomButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomButton.swift; sourceTree = "<group>"; };
@@ -2000,6 +2002,7 @@
 		963B862B2CE94F9400C3FB0D /* Slider */ = {
 			isa = PBXGroup;
 			children = (
+				96EF7ABB30C2116D008D130C /* NativeSliderIOS27.swift */,
 				96259444304C8CE80091438B /* CircularSliderIOS27.swift */,
 				961D2EBC3023167A00D3B1EC /* TimelineSliderIOS27.swift */,
 				96C9386A2FEB3D530024A6AF /* GlassStyleSlider.swift */,
@@ -3656,6 +3659,7 @@
 				968B5F9C2F22F6A3003BCF16 /* DummyChartViews.swift in Sources */,
 				969B8D0F2F9427ED0081EE29 /* LiquidGlassToastView+IOS26.swift in Sources */,
 				96601FF12C78085A002C91FB /* ThemeSwitcherView.swift in Sources */,
+				96EF7ABC30C2117A008D130C /* NativeSliderIOS27.swift in Sources */,
 				AB5C89932DFD46B8009CF684 /* gradientGeneraotrAI.swift in Sources */,
 				964223702CF69FCF00A69F8D /* ViewExtractor.swift in Sources */,
 				9606653C2DDBD74E0084B468 /* HeaderPageScrollTabiOS18View.swift in Sources */,
