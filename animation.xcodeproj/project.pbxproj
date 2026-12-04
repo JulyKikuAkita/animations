@@ -1260,6 +1260,7 @@
 		969B8EB82F999A640081EE29 /* Keyboard */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Keyboard; sourceTree = "<group>"; };
 		96E36A452DB217F900A8EFBA /* Monitor */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Monitor; sourceTree = "<group>"; };
 		96EF7ABD30C224EC008D130C /* Menu */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Menu; sourceTree = "<group>"; };
+		96EF7C6530C348D9008D130C /* Onboarding */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Onboarding; sourceTree = "<group>"; };
 		AB17E52F2E60FAA700C50B18 /* authOTP */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (AB17E6692E61759500C50B18 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = authOTP; sourceTree = "<group>"; };
 		AB333A502E85E6A200368EB8 /* PDFMaker */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = PDFMaker; sourceTree = "<group>"; };
 		AB35A6D72E4DB3DE00573A3D /* OnBoarding */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (969ED0C82EC928040045601B /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = OnBoarding; sourceTree = "<group>"; };
@@ -1742,6 +1743,7 @@
 				96EF7ABD30C224EC008D130C /* Menu */,
 				963B846F2CCC4F2700C3FB0D /* MiniPlayerView */,
 				ABB222982E6CDE66008CFE21 /* Notifications */,
+				96EF7C6530C348D9008D130C /* Onboarding */,
 				960663262DD934AD0084B468 /* OverlayView */,
 				9656B0DC2FD621ED0063550D /* PageIndicator */,
 				9636EE9B2DC1785A00A0E5A0 /* PhaseAnimationAPI */,
@@ -2846,6 +2848,7 @@
 				969B8EB82F999A640081EE29 /* Keyboard */,
 				96E36A452DB217F900A8EFBA /* Monitor */,
 				96EF7ABD30C224EC008D130C /* Menu */,
+				96EF7C6530C348D9008D130C /* Onboarding */,
 				AB38B0B02EDAE0AE00767C20 /* Map */,
 				AB4C895230633F8C0024F17C /* Vertical */,
 			);
