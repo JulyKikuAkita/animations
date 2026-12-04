@@ -3,6 +3,34 @@
 //  animation
 //
 //  Created on 12/4/26.
+//
+//  Learning point
+//  ──────────────
+//  `TriangleToCircle` morphs a rounded triangle into a circle using
+//  only three `addArc` calls. There are no explicit side segments.
+//
+//  • Straight sides for free: before each `addArc`, Path draws a
+//    straight line from the current point to the arc's start point.
+//    Those connecting lines are the triangle's sides.
+//  • Tangent arcs: an arc's start angle is the incoming edge's
+//    direction (previous → current) minus π/2, which is the
+//    outward normal. Its end angle is the outgoing edge's direction
+//    (current → next) minus π/2. Both terms of each `atan2` must
+//    come from the same edge. Mixing them (dy of one edge with dx
+//    of another) makes the arcs over-sweep and the sides cross
+//    back over the shape, which renders as a heart/notched shape.
+//  • Morph: arc centers move toward `rect.mid` and the radius grows
+//    to `shortestSide / 2`. Moving all centers toward one point
+//    keeps every edge direction, so the angles stay valid and the
+//    sides stay tangent. They shrink to zero length at progress 1,
+//    leaving a perfect circle.
+//  • Corner softness: `min(cornerRadius, shortestSide / 4)` caps
+//    the radius, so on a 100pt item `cornerRadius: 30` gets cut to
+//    25. Loosen the cap (e.g. `/ 3`) for rounder corners.
+//  • Puffy sides: replace the implicit line with `addQuadCurve`,
+//    using a control point pushed outward along the edge normal.
+//    Keep the bulge small, because the curve isn't tangent to the
+//    arcs where they meet.
 
 import SwiftUI
 
