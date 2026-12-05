@@ -493,6 +493,7 @@
 		96E948F42D8B8C0D00B257B4 /* SpinnerButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96E948F32D8B8C0D00B257B4 /* SpinnerButton.swift */; };
 		96EBF5E12BD793B400FDD20D /* ColorModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96EBF5E02BD793B400FDD20D /* ColorModel.swift */; };
 		96EF7ABC30C2117A008D130C /* NativeSliderIOS27.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96EF7ABB30C2116D008D130C /* NativeSliderIOS27.swift */; };
+		96EF7C6A30C4BE51008D130C /* HoldToConfirmSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96EF7C6930C4BE49008D130C /* HoldToConfirmSheet.swift */; };
 		96F0A6BA2E963F1D000B572E /* Dummies.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0EA1752DEBBAB000C62391 /* Dummies.swift */; };
 		96F1A4C6301D36D900503502 /* SiriBubbleTextField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96F1A4C5301D36CB00503502 /* SiriBubbleTextField.swift */; };
 		96F7CF892EBE9D5D00C99DCD /* AnimatedBottomSearchBarDemoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96F7CF882EBE9D5D00C99DCD /* AnimatedBottomSearchBarDemoView.swift */; };
@@ -1038,6 +1039,7 @@
 		96EACD142BAF7E6C0056A012 /* UniversalAlert.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UniversalAlert.swift; sourceTree = "<group>"; };
 		96EBF5E02BD793B400FDD20D /* ColorModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorModel.swift; sourceTree = "<group>"; };
 		96EF7ABB30C2116D008D130C /* NativeSliderIOS27.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeSliderIOS27.swift; sourceTree = "<group>"; };
+		96EF7C6930C4BE49008D130C /* HoldToConfirmSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HoldToConfirmSheet.swift; sourceTree = "<group>"; };
 		96F1A4C5301D36CB00503502 /* SiriBubbleTextField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SiriBubbleTextField.swift; sourceTree = "<group>"; };
 		96F7CF882EBE9D5D00C99DCD /* AnimatedBottomSearchBarDemoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnimatedBottomSearchBarDemoView.swift; sourceTree = "<group>"; };
 		96F9A6EC2B9FACE100FD6900 /* CustomButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomButton.swift; sourceTree = "<group>"; };
@@ -2393,6 +2395,7 @@
 		96DF8A882C39D7F90063A931 /* Sheet */ = {
 			isa = PBXGroup;
 			children = (
+				96EF7C6930C4BE49008D130C /* HoldToConfirmSheet.swift */,
 				967938E530A7AA0000D5A247 /* iOS27ResizeHSheet.swift */,
 				96432E1E30706859004A10C5 /* HeaderScrollAppleMapsIOS27Demo.swift */,
 				963FF24F2F5F984600FAB0CF /* iOS26ResizingSheet.swift */,
@@ -3727,6 +3730,7 @@
 				96C9386B2FEB3D610024A6AF /* GlassStyleSlider.swift in Sources */,
 				AB0B61712E3458A0007D110A /* ResizableHeaderScrollViewiOS26.swift in Sources */,
 				AB8CBCB32E9884E000A288E4 /* FullScreenCoverDemoView.swift in Sources */,
+				96EF7C6A30C4BE51008D130C /* HoldToConfirmSheet.swift in Sources */,
 				9662F02F2C58BBBB00508B80 /* MorphingView.swift in Sources */,
 				960E804F3059AC170014C7D9 /* ChatBubbleTransitionScrollViewEffect.swift in Sources */,
 				AB333B862E8B0F1B00368EB8 /* CustomTabbarUIToolKitiOS26.swift in Sources */,
