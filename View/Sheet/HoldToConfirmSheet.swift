@@ -3,6 +3,75 @@
 //  animation
 //
 //  Created on 12/5/26.
+//
+//  SwiftUI learning notes — key takeaways in this file:
+//
+//  A destructive-action confirmation sheet where the user must press and hold
+//  the button for `holdDuration` seconds. While holding, a fill sweeps across
+//  the button, the icon wiggles and a ring pulses. Releasing early shakes the
+//  button; finishing runs an async action, then shows a success state and
+//  dismisses.
+//
+//  1. A SHEET WRAPPED AS A VIEW MODIFIER. `confirmationDialog(config:isPresented:action:)`
+//     reuses SwiftUI's name (the `config:` label makes it a new overload) and
+//     presents a `.sheet` with a fixed `.height(350)` detent. A near-transparent
+//     `.presentationBackground` lets the iOS 26 Liquid Glass material show.
+//
+//  2. A STATE MACHINE IN A FEW BOOLS.
+//     idle → `isHolding` → (`holdDuration` reaches the limit) → `isScheduled`
+//          → (`await action()`) → `isCompleted` → dismiss after 1.8s
+//     Early release → `failTrigger.toggle()` and `holdDuration` animates back to 0.
+//     The button's icon, text, colors and the close button are all derived
+//     from these flags, never set imperatively.
+//
+//  3. RAW PRESS EVENTS FROM A LONG PRESS. `.onLongPressGesture(minimumDuration: 0)`
+//     with `onPressingChanged` gives you press-down and press-up. The hold time
+//     is measured separately, so the gesture itself never "completes".
+//
+//  4. A TIMER TIED TO A VIEW'S LIFETIME. The `Timer.publish` lives on a clear view
+//     that exists only while `isHolding && !isScheduled`. Inserting it starts the
+//     timer, and its `onDisappear` is the release signal. Nothing has to be
+//     invalidated by hand.
+//
+//  5. A CHEAP PROGRESS FILL. `scaleEffect(x:anchor: .leading)` on a background
+//     rectangle, then `.clipShape(.capsule)`. It's a render-only transform, so
+//     no layout pass, and clipping after scaling keeps the rounded ends.
+//
+//  6. LAYERED FEEDBACK, EACH WITH ITS OWN DRIVER.
+//     • Haptics: `.sensoryFeedback(_:trigger:condition:)` with `{ $1 }` fires
+//       only on false → true. The toggled `failTrigger` uses a plain `trigger:`
+//       instead, since both directions mean "failed again".
+//     • Wiggle: `keyframeAnimator(repeating:)` loops while active.
+//     • Fail shake: `keyframeAnimator(trigger:)` plays once per toggle.
+//     • Pulse ring: a `MoveKeyframe` restarts each pulse from scale 1, and the
+//       scoped `.animation(_:body:)` keeps the opacity fade separate from the
+//       keyframed scale.
+//
+//  7. SUCCESS STATE. `.transition(.symbolEffect(.drawOn))` (iOS 26) draws the
+//     checkmark in. `BurstAnimationView` chains two animation phases with
+//     `withAnimation(_:completionCriteria: .logicallyComplete) { } completion: { }`.
+//
+//  8. CONCRETE `ViewModifier`s OVER GENERIC `extension View` METHODS for
+//     `keyframeAnimator`, to avoid a Sendable warning about capturing the
+//     generic `Self.Type` (see the doc comment on `WiggleModifier`).
+//
+//  Known gotchas (detailed inline)
+//  ───────────────────────────────
+//  • The demo attaches the modifier twice to the same binding, so only one sheet shows.
+//  • The action runs in an unstructured `Task`, so it isn't cancelled if the sheet closes.
+//  • Counting 0.01s timer ticks drifts, and the `.default` run loop mode pauses
+//    during UIKit tracking.
+//
+//  Key APIs
+//  ────────
+//  • `.presentationDetents`, `.presentationBackground`, `.interactiveDismissDisabled(_:)`.
+//  • `.onLongPressGesture(minimumDuration:perform:onPressingChanged:)`.
+//  • `.sensoryFeedback(_:trigger:condition:)` (iOS 17+).
+//  • `keyframeAnimator(initialValue:repeating:|trigger:)`, `MoveKeyframe`,
+//    `LinearKeyframe`, `CubicKeyframe` (iOS 17+).
+//  • `.animation(_:body:)` — scoped animation (iOS 17+).
+//  • `withAnimation(_:completionCriteria:_:completion:)` (iOS 17+).
+//  • `.transition(.symbolEffect(.drawOn))`, `.buttonStyle(.glass)` (iOS 26+).
 
 import Combine
 import SwiftUI
@@ -119,11 +188,10 @@ private struct ConfirmationDialog: View {
         .animation(.smooth(duration: 0.03, extraBounce: 0), value: isScheduled)
         // The condition closure `(old, new) -> Bool` filters haptics; `{ $1 }` fires only on
         // false -> true, e.g. on press-down but not on release.
-        // Gotcha: `failTrigger` is a toggle, so `{ $1 }` fires on every *other* failure.
-        // A plain `trigger:` (no closure) would fire on every change.
+        // `failTrigger` is a toggle, so it uses a plain `trigger:` to fire on every change.
         .sensoryFeedback(.selection, trigger: isHolding) { $1 }
         .sensoryFeedback(.selection, trigger: isScheduled) { $1 }
-        .sensoryFeedback(.error, trigger: failTrigger) { $1 }
+        .sensoryFeedback(.error, trigger: failTrigger)
         .onChange(of: isScheduled) { _, newValue in
             guard newValue else { return }
             // Unstructured Task: it is not cancelled if the sheet goes away early.
@@ -310,8 +378,7 @@ private struct FailedEffectModifier: ViewModifier {
                     .offset(x: value)
             } keyframes: { _ in
                 for value in [2, -2, 3, -3, 4, -4] {
-                    // Gotcha: 6 x 0.7s gives a 4.2s shake. A quick error shake is usually ~0.07s per step.
-                    CubicKeyframe(CGFloat(value), duration: 0.7)
+                    CubicKeyframe(CGFloat(value), duration: 0.07)
                 }
             }
     }
