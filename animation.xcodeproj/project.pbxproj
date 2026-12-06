@@ -492,6 +492,9 @@
 		96E948F22D8B8A5000B257B4 /* AnimatedSpinnerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96E948F12D8B8A5000B257B4 /* AnimatedSpinnerView.swift */; };
 		96E948F42D8B8C0D00B257B4 /* SpinnerButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96E948F32D8B8C0D00B257B4 /* SpinnerButton.swift */; };
 		96EBF5E12BD793B400FDD20D /* ColorModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96EBF5E02BD793B400FDD20D /* ColorModel.swift */; };
+		96EF7ABC30C2117A008D130C /* NativeSliderIOS27.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96EF7ABB30C2116D008D130C /* NativeSliderIOS27.swift */; };
+		96EF7C6A30C4BE51008D130C /* HoldToConfirmSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96EF7C6930C4BE49008D130C /* HoldToConfirmSheet.swift */; };
+		96EF7E0E30C54888008D130C /* CylindricalScrollView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96EF7E0D30C54872008D130C /* CylindricalScrollView.swift */; };
 		96F0A6BA2E963F1D000B572E /* Dummies.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0EA1752DEBBAB000C62391 /* Dummies.swift */; };
 		96F1A4C6301D36D900503502 /* SiriBubbleTextField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96F1A4C5301D36CB00503502 /* SiriBubbleTextField.swift */; };
 		96F7CF892EBE9D5D00C99DCD /* AnimatedBottomSearchBarDemoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96F7CF882EBE9D5D00C99DCD /* AnimatedBottomSearchBarDemoView.swift */; };
@@ -1036,6 +1039,9 @@
 		96E948F32D8B8C0D00B257B4 /* SpinnerButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpinnerButton.swift; sourceTree = "<group>"; };
 		96EACD142BAF7E6C0056A012 /* UniversalAlert.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UniversalAlert.swift; sourceTree = "<group>"; };
 		96EBF5E02BD793B400FDD20D /* ColorModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorModel.swift; sourceTree = "<group>"; };
+		96EF7ABB30C2116D008D130C /* NativeSliderIOS27.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeSliderIOS27.swift; sourceTree = "<group>"; };
+		96EF7C6930C4BE49008D130C /* HoldToConfirmSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HoldToConfirmSheet.swift; sourceTree = "<group>"; };
+		96EF7E0D30C54872008D130C /* CylindricalScrollView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CylindricalScrollView.swift; sourceTree = "<group>"; };
 		96F1A4C5301D36CB00503502 /* SiriBubbleTextField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SiriBubbleTextField.swift; sourceTree = "<group>"; };
 		96F7CF882EBE9D5D00C99DCD /* AnimatedBottomSearchBarDemoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnimatedBottomSearchBarDemoView.swift; sourceTree = "<group>"; };
 		96F9A6EC2B9FACE100FD6900 /* CustomButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomButton.swift; sourceTree = "<group>"; };
@@ -1257,6 +1263,8 @@
 		96976CEB2D50347100643821 /* View */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = View; sourceTree = "<group>"; };
 		969B8EB82F999A640081EE29 /* Keyboard */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Keyboard; sourceTree = "<group>"; };
 		96E36A452DB217F900A8EFBA /* Monitor */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Monitor; sourceTree = "<group>"; };
+		96EF7ABD30C224EC008D130C /* Menu */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Menu; sourceTree = "<group>"; };
+		96EF7C6530C348D9008D130C /* Onboarding */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Onboarding; sourceTree = "<group>"; };
 		AB17E52F2E60FAA700C50B18 /* authOTP */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (AB17E6692E61759500C50B18 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = authOTP; sourceTree = "<group>"; };
 		AB333A502E85E6A200368EB8 /* PDFMaker */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = PDFMaker; sourceTree = "<group>"; };
 		AB35A6D72E4DB3DE00573A3D /* OnBoarding */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (969ED0C82EC928040045601B /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = OnBoarding; sourceTree = "<group>"; };
@@ -1736,8 +1744,10 @@
 				969B8EB82F999A640081EE29 /* Keyboard */,
 				960663232DD930B50084B468 /* LandingPages */,
 				9609D93C2DB591DB00A76F95 /* Map */,
+				96EF7ABD30C224EC008D130C /* Menu */,
 				963B846F2CCC4F2700C3FB0D /* MiniPlayerView */,
 				ABB222982E6CDE66008CFE21 /* Notifications */,
+				96EF7C6530C348D9008D130C /* Onboarding */,
 				960663262DD934AD0084B468 /* OverlayView */,
 				9656B0DC2FD621ED0063550D /* PageIndicator */,
 				9636EE9B2DC1785A00A0E5A0 /* PhaseAnimationAPI */,
@@ -2000,6 +2010,7 @@
 		963B862B2CE94F9400C3FB0D /* Slider */ = {
 			isa = PBXGroup;
 			children = (
+				96EF7ABB30C2116D008D130C /* NativeSliderIOS27.swift */,
 				96259444304C8CE80091438B /* CircularSliderIOS27.swift */,
 				961D2EBC3023167A00D3B1EC /* TimelineSliderIOS27.swift */,
 				96C9386A2FEB3D530024A6AF /* GlassStyleSlider.swift */,
@@ -2316,6 +2327,7 @@
 				9663BB552DDE9AD100037CF1 /* Calendar */,
 				96AC80FC2C84F91D00ABBE78 /* CustomDragDropScrollView.swift */,
 				969219E02D6DA2CC00326523 /* ContactScrollDemoView.swift */,
+				96EF7E0D30C54872008D130C /* CylindricalScrollView.swift */,
 				96ACBEF62C33B961004F3070 /* ExpenseHomeView.swift */,
 				96F9D16E2D5C41E000CD134B /* InfiniteScrollView.swift */,
 				968B5F932F2209F6003BCF16 /* LoopingScrollViewDemo+AppleStock.swift */,
@@ -2386,6 +2398,7 @@
 		96DF8A882C39D7F90063A931 /* Sheet */ = {
 			isa = PBXGroup;
 			children = (
+				96EF7C6930C4BE49008D130C /* HoldToConfirmSheet.swift */,
 				967938E530A7AA0000D5A247 /* iOS27ResizeHSheet.swift */,
 				96432E1E30706859004A10C5 /* HeaderScrollAppleMapsIOS27Demo.swift */,
 				963FF24F2F5F984600FAB0CF /* iOS26ResizingSheet.swift */,
@@ -2840,6 +2853,8 @@
 				968AFCE92FE0902E0010A4BF /* iOS27 */,
 				969B8EB82F999A640081EE29 /* Keyboard */,
 				96E36A452DB217F900A8EFBA /* Monitor */,
+				96EF7ABD30C224EC008D130C /* Menu */,
+				96EF7C6530C348D9008D130C /* Onboarding */,
 				AB38B0B02EDAE0AE00767C20 /* Map */,
 				AB4C895230633F8C0024F17C /* Vertical */,
 			);
@@ -3636,6 +3651,7 @@
 				967049292CC4BDDA0056269C /* ToastView+IOS18.swift in Sources */,
 				ABA102212E1E24B6007ECA07 /* iOS26OnBoardingSheet.swift in Sources */,
 				968B628E2F256E35003BCF16 /* ScreenshotPreventingMaskView.swift in Sources */,
+				96EF7E0E30C54888008D130C /* CylindricalScrollView.swift in Sources */,
 				961BD74A2CA4C17C005ABFD6 /* UIImage+Color.swift in Sources */,
 				96921B8B2D6FC19000326523 /* BookCardView.swift in Sources */,
 				964A321F309BCA9A00D8EC5E /* SpotlightAnimation.swift in Sources */,
@@ -3656,6 +3672,7 @@
 				968B5F9C2F22F6A3003BCF16 /* DummyChartViews.swift in Sources */,
 				969B8D0F2F9427ED0081EE29 /* LiquidGlassToastView+IOS26.swift in Sources */,
 				96601FF12C78085A002C91FB /* ThemeSwitcherView.swift in Sources */,
+				96EF7ABC30C2117A008D130C /* NativeSliderIOS27.swift in Sources */,
 				AB5C89932DFD46B8009CF684 /* gradientGeneraotrAI.swift in Sources */,
 				964223702CF69FCF00A69F8D /* ViewExtractor.swift in Sources */,
 				9606653C2DDBD74E0084B468 /* HeaderPageScrollTabiOS18View.swift in Sources */,
@@ -3717,6 +3734,7 @@
 				96C9386B2FEB3D610024A6AF /* GlassStyleSlider.swift in Sources */,
 				AB0B61712E3458A0007D110A /* ResizableHeaderScrollViewiOS26.swift in Sources */,
 				AB8CBCB32E9884E000A288E4 /* FullScreenCoverDemoView.swift in Sources */,
+				96EF7C6A30C4BE51008D130C /* HoldToConfirmSheet.swift in Sources */,
 				9662F02F2C58BBBB00508B80 /* MorphingView.swift in Sources */,
 				960E804F3059AC170014C7D9 /* ChatBubbleTransitionScrollViewEffect.swift in Sources */,
 				AB333B862E8B0F1B00368EB8 /* CustomTabbarUIToolKitiOS26.swift in Sources */,
