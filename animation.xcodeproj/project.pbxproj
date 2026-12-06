@@ -494,6 +494,7 @@
 		96EBF5E12BD793B400FDD20D /* ColorModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96EBF5E02BD793B400FDD20D /* ColorModel.swift */; };
 		96EF7ABC30C2117A008D130C /* NativeSliderIOS27.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96EF7ABB30C2116D008D130C /* NativeSliderIOS27.swift */; };
 		96EF7C6A30C4BE51008D130C /* HoldToConfirmSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96EF7C6930C4BE49008D130C /* HoldToConfirmSheet.swift */; };
+		96EF7E0E30C54888008D130C /* CylindricalScrollView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96EF7E0D30C54872008D130C /* CylindricalScrollView.swift */; };
 		96F0A6BA2E963F1D000B572E /* Dummies.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0EA1752DEBBAB000C62391 /* Dummies.swift */; };
 		96F1A4C6301D36D900503502 /* SiriBubbleTextField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96F1A4C5301D36CB00503502 /* SiriBubbleTextField.swift */; };
 		96F7CF892EBE9D5D00C99DCD /* AnimatedBottomSearchBarDemoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96F7CF882EBE9D5D00C99DCD /* AnimatedBottomSearchBarDemoView.swift */; };
@@ -1040,6 +1041,7 @@
 		96EBF5E02BD793B400FDD20D /* ColorModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorModel.swift; sourceTree = "<group>"; };
 		96EF7ABB30C2116D008D130C /* NativeSliderIOS27.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeSliderIOS27.swift; sourceTree = "<group>"; };
 		96EF7C6930C4BE49008D130C /* HoldToConfirmSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HoldToConfirmSheet.swift; sourceTree = "<group>"; };
+		96EF7E0D30C54872008D130C /* CylindricalScrollView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CylindricalScrollView.swift; sourceTree = "<group>"; };
 		96F1A4C5301D36CB00503502 /* SiriBubbleTextField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SiriBubbleTextField.swift; sourceTree = "<group>"; };
 		96F7CF882EBE9D5D00C99DCD /* AnimatedBottomSearchBarDemoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnimatedBottomSearchBarDemoView.swift; sourceTree = "<group>"; };
 		96F9A6EC2B9FACE100FD6900 /* CustomButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomButton.swift; sourceTree = "<group>"; };
@@ -2325,6 +2327,7 @@
 				9663BB552DDE9AD100037CF1 /* Calendar */,
 				96AC80FC2C84F91D00ABBE78 /* CustomDragDropScrollView.swift */,
 				969219E02D6DA2CC00326523 /* ContactScrollDemoView.swift */,
+				96EF7E0D30C54872008D130C /* CylindricalScrollView.swift */,
 				96ACBEF62C33B961004F3070 /* ExpenseHomeView.swift */,
 				96F9D16E2D5C41E000CD134B /* InfiniteScrollView.swift */,
 				968B5F932F2209F6003BCF16 /* LoopingScrollViewDemo+AppleStock.swift */,
@@ -3648,6 +3651,7 @@
 				967049292CC4BDDA0056269C /* ToastView+IOS18.swift in Sources */,
 				ABA102212E1E24B6007ECA07 /* iOS26OnBoardingSheet.swift in Sources */,
 				968B628E2F256E35003BCF16 /* ScreenshotPreventingMaskView.swift in Sources */,
+				96EF7E0E30C54888008D130C /* CylindricalScrollView.swift in Sources */,
 				961BD74A2CA4C17C005ABFD6 /* UIImage+Color.swift in Sources */,
 				96921B8B2D6FC19000326523 /* BookCardView.swift in Sources */,
 				964A321F309BCA9A00D8EC5E /* SpotlightAnimation.swift in Sources */,
