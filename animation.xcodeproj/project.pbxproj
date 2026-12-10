@@ -283,6 +283,9 @@
 		967938E630A7AA0800D5A247 /* iOS27ResizeHSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 967938E530A7AA0000D5A247 /* iOS27ResizeHSheet.swift */; };
 		967958702D2DD2EF009E74CA /* SportItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96E4DD112CFFDE1F0020261F /* SportItem.swift */; };
 		967A2D0A2F47B4A000C06A54 /* OnBoardingiOS26View.swift in Sources */ = {isa = PBXBuildFile; fileRef = 967A2D092F47B49000C06A54 /* OnBoardingiOS26View.swift */; };
+		967C3BAF30C9F4E0003E8651 /* TopFloatingSearchBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 967C3BAE30C9F4D9003E8651 /* TopFloatingSearchBar.swift */; };
+		967C3BB130CA1BDB003E8651 /* PullDownGesture.swift in Sources */ = {isa = PBXBuildFile; fileRef = 967C3BB030CA1BDB003E8651 /* PullDownGesture.swift */; };
+		967C3BB230CA1BDB003E8651 /* PullDownGesture.swift in Sources */ = {isa = PBXBuildFile; fileRef = 967C3BB030CA1BDB003E8651 /* PullDownGesture.swift */; };
 		9680C91F2D6AFAD2005FC80D /* RippleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9680C91E2D6AFAD2005FC80D /* RippleView.swift */; };
 		9680C9222D6AFF68005FC80D /* RippleTransitionDemoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9680C9212D6AFF68005FC80D /* RippleTransitionDemoView.swift */; };
 		9682B4FB2CA7C852003D917F /* InfiniteCarouselView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9682B4FA2CA7C852003D917F /* InfiniteCarouselView.swift */; };
@@ -873,6 +876,8 @@
 		967938E530A7AA0000D5A247 /* iOS27ResizeHSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iOS27ResizeHSheet.swift; sourceTree = "<group>"; };
 		967958442D2DD24B009E74CA /* Habit.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Habit.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		967A2D092F47B49000C06A54 /* OnBoardingiOS26View.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnBoardingiOS26View.swift; sourceTree = "<group>"; };
+		967C3BAE30C9F4D9003E8651 /* TopFloatingSearchBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TopFloatingSearchBar.swift; sourceTree = "<group>"; };
+		967C3BB030CA1BDB003E8651 /* PullDownGesture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PullDownGesture.swift; sourceTree = "<group>"; };
 		9680C91E2D6AFAD2005FC80D /* RippleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RippleView.swift; sourceTree = "<group>"; };
 		9680C9212D6AFF68005FC80D /* RippleTransitionDemoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RippleTransitionDemoView.swift; sourceTree = "<group>"; };
 		9682B4FA2CA7C852003D917F /* InfiniteCarouselView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InfiniteCarouselView.swift; sourceTree = "<group>"; };
@@ -1809,6 +1814,7 @@
 				9621DB152BEDDD7400183CB7 /* PinchZoom.swift */,
 				969B77902F8C63A00081EE29 /* SimultaneousPanGesture.swift */,
 				AB8CBCB52E98DE8F00A288E4 /* SimplePanGesture.swift */,
+				967C3BB030CA1BDB003E8651 /* PullDownGesture.swift */,
 				969B77912F8C63A00081EE29 /* ToggleablePanGesture.swift */,
 				969B77922F8C63A00081EE29 /* VerticalPanGesture.swift */,
 			);
@@ -2262,6 +2268,7 @@
 		9697B73F2C6D9EF60092D07A /* SearchBar */ = {
 			isa = PBXGroup;
 			children = (
+				967C3BAE30C9F4D9003E8651 /* TopFloatingSearchBar.swift */,
 				96F7CF872EBE9D3D00C99DCD /* BottomBar */,
 				962B04792C23ED4A008E1E5D /* ExpandableNavigationSearchBarView.swift */,
 				9697B7402C6D9F190092D07A /* BlurEffectSearchBarView.swift */,
@@ -3814,6 +3821,7 @@
 				96259AB73052004C0091438B /* ExtendedPlayer.swift in Sources */,
 				96A3A18A30369D3B00DE07D3 /* Multi-ItemSection+ReorderAPI.swift in Sources */,
 				96E948F42D8B8C0D00B257B4 /* SpinnerButton.swift in Sources */,
+				967C3BB130CA1BDB003E8651 /* PullDownGesture.swift in Sources */,
 				96E4E5FD2D1788830020261F /* AsyncImageViewer.swift in Sources */,
 				9621DC912BF1EDB100183CB7 /* ActionModel.swift in Sources */,
 				969ECE4B2EC86A410045601B /* PulseRingView.swift in Sources */,
@@ -3827,6 +3835,7 @@
 				96A77F583069D86500930F06 /* Safari27CollapsibleDemo.swift in Sources */,
 				AB0EA0F22DEBA80E00C62391 /* PullToSearchTextfieldDemoView.swift in Sources */,
 				96601FEF2C7807DD002C91FB /* SchemePicker.swift in Sources */,
+				967C3BAF30C9F4E0003E8651 /* TopFloatingSearchBar.swift in Sources */,
 				9684833D2BCF62C50023FE2B /* Particle.swift in Sources */,
 				AB5C92322E013724009CF684 /* OrderManager.swift in Sources */,
 				963B846E2CCC4B7E00C3FB0D /* UniversalOverlayView+AppleMusicMiniPlayer.swift in Sources */,
@@ -4079,6 +4088,7 @@
 				96921D132D7439C700326523 /* AppIntentView.swift in Sources */,
 				AB0EA1762DEBBAB000C62391 /* Dummies.swift in Sources */,
 				96E4E5FE2D1788830020261F /* AsyncImageViewer.swift in Sources */,
+				967C3BB230CA1BDB003E8651 /* PullDownGesture.swift in Sources */,
 				96352D542C0ED913001AD2FD /* VerticalCircularCarouselView.swift in Sources */,
 				96D5384F2F58C33700EA2DFC /* PhotoGridViewIos26+TransitionEffect.swift in Sources */,
 				96726B172C2FA8AA007A4E34 /* TimerHomeView.swift in Sources */,
