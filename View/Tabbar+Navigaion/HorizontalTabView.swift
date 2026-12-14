@@ -45,7 +45,7 @@
 
 import SwiftUI
 
-struct HorizontalTabView: View {
+private struct HorizontalTabView: View {
     /// View properties
     @State private var tabs: [TabModel] = [
         .init(id: TabModel.HorizonTab.research, idInt: 0),
@@ -64,13 +64,13 @@ struct HorizontalTabView: View {
             headerView()
             customTabBar()
 
-            /// main view
+            // main view
             GeometryReader {
                 let size = $0.size
 
                 ScrollView(.horizontal) { // require each tab view to be full screen width
                     LazyHStack(spacing: 0) {
-                        /// individual tab view
+                        // individual tab view
                         ForEach(tabs) { tab in
                             Text(tab.id.rawValue)
                                 .frame(width: size.width, height: size.height)
@@ -109,7 +109,7 @@ struct HorizontalTabView: View {
 
             Spacer(minLength: 0)
 
-            /// Buttons
+            // Buttons
             Button("", systemImage: "plus.circle") {}
                 .font(.title2)
                 .tint(.primary)
@@ -190,7 +190,6 @@ struct HorizontalTabView: View {
 /// Use OffsetKey to calculate the width of each tab
 ///  to position tab indicator properly
 extension View {
-    @ViewBuilder
     func rect(completion: @escaping (CGRect) -> Void) -> some View {
         overlay {
             GeometryReader {
