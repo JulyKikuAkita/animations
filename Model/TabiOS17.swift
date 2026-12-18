@@ -105,7 +105,7 @@ enum InstaTab: String, CaseIterable {
     }
 }
 
-// X/Twitter tab
+/// X/Twitter tab
 enum XTab: String, CaseIterable {
     case bookmarks = "Bookmarks"
     case videos = "Videos"
@@ -228,3 +228,22 @@ let defaultOrderTabs: [TabModel] = [
     .init(id: .development, idInt: 3, symbolImage: "person.2.fill"),
     .init(id: .privacy, idInt: 4, symbolImage: "gearshape.fill"),
 ]
+
+/// find demo at TabIconAnimation.swift
+enum ColorTransitionTab: String, CaseIterable {
+    case feed = "mail"
+    case messages = "message"
+    case favorites = "suit.heart"
+    case profile = "person.circle"
+
+    var activeImage: UIImage? {
+        let config = UIImage.SymbolConfiguration.preferringMulticolor()
+        // add custom drawing with always original rendering mode if require further customization effect
+        return UIImage(systemName: rawValue + ".fill", withConfiguration: config)?
+            .withRenderingMode(.alwaysOriginal)
+    }
+
+    var inactiveImage: UIImage? {
+        UIImage(systemName: rawValue)
+    }
+}

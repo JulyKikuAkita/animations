@@ -54,7 +54,7 @@ import MapKit
 import SwiftUI
 
 struct TabbarOverSheetView: View {
-    // need to use bindable within view not @Binding property
+    /// need to use bindable within view not @Binding property
     @Environment(WindowSharedModelTabbar.self) private var windowSharedModel
 //     @Environment(SceneDelegate.self) private var sceneDelegate // crash preview
 
@@ -68,7 +68,7 @@ struct TabbarOverSheetView: View {
             .hideNaviTabBar()
 
             NavigationStack {
-                /// Mock map location
+                // Mock map location
                 Map(initialPosition: .region(.applePark))
             }
             .tag(TabiOS17.apps)
@@ -146,7 +146,7 @@ struct TabbarOverSheetView: View {
     }
 }
 
-struct CustomTabBar: View {
+struct WindowSharedModelTabBar: View {
     @Environment(WindowSharedModelTabbar.self) private var windowSharedModel
     var body: some View {
         VStack(spacing: 0) {
@@ -164,7 +164,8 @@ struct CustomTabBar: View {
                         }
                         .foregroundStyle(
                             windowSharedModel.activeTab == tab ? Color.accentColor
-                                : .gray)
+                                : .gray
+                        )
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                         .contentShape(.rect)
                     }

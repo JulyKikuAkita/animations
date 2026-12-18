@@ -27,7 +27,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         let heroViewController = UIHostingController(rootView:
             CustomHeroAnimationView()
                 .environment(windowSharedModel)
-                /// Since we don't need any interaction
+                // Since we don't need any interaction
                 .allowsHitTesting(false))
 
         heroViewController.view.backgroundColor = .clear
@@ -35,7 +35,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         heroWindow.rootViewController = heroViewController
         heroWindow.isHidden = false
         heroWindow.isUserInteractionEnabled = false
-        /// Storing window reference
+        // Storing window reference
         self.heroWindow = heroWindow
     }
 
@@ -44,17 +44,16 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     func addTabBar(_ windowSharedModel: WindowSharedModelTabbar) {
         guard let scene = windowScene else { return }
         let tabBarController = UIHostingController(rootView:
-            CustomTabBar()
+            WindowSharedModelTabBar()
                 .environment(windowSharedModel)
-                .frame(maxHeight: .infinity, alignment: .bottom)
-        )
+                .frame(maxHeight: .infinity, alignment: .bottom))
 
         tabBarController.view.backgroundColor = .clear
-        /// Window
+        // Window
         let tabWindow = UIWindow(windowScene: scene)
         tabWindow.rootViewController = tabBarController
         tabWindow.isHidden = false
-        /// Storing tabBar window reference for future use
+        // Storing tabBar window reference for future use
         self.tabWindow = tabWindow
     }
 }
