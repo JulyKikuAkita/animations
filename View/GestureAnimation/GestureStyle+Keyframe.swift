@@ -3,6 +3,51 @@
 //  animation
 //
 //  Created on 12/22/26.
+//
+// Learning points for this demo
+// ─────────────────────────────────────────────────────────────────────────
+// A looping "how to use this gesture" hint: a paw icon taps, long-presses,
+// or swipes, leaving a capsule trail behind it — driven by one
+// `KeyframeAnimator` over a small `@Animatable` struct.
+//
+// 1. One animatable value, several progress channels
+//    `Animator` holds three 0→1 progresses instead of absolute values:
+//      - touchProgress:  finger down (fades in the trail, presses the icon)
+//      - offsetProgress: how far the finger has travelled
+//      - resetProgress:  the trail's tail catching up to the finger
+//    The view maps them to geometry (`progress * distance`), so the same
+//    keyframes serve every direction; only `distance`'s sign changes.
+//
+// 2. Keyframes read as a script
+//    press → move → lift (tail catches up) → fade out → idle. Tap styles
+//    skip the move/lift steps. `MoveKeyframe(Animator())` snaps to the
+//    initial value so each `repeating` loop starts clean.
+//    The `keyframe(_:duration:delay:)` helper is a SpringKeyframe followed by
+//    a LinearKeyframe to the *same* value — i.e. the "delay" is a hold
+//    *after* the spring, not before it.
+//
+// 3. Trail length = offsetProgress − resetProgress
+//    The capsule starts at the touch point and its length grows by
+//    |distance * (offset − reset)|. While moving, reset = 0 so it stretches
+//    with the finger; once reset → 1 the length shrinks back to the dot at
+//    the finger's final position.
+//
+// 4. Why the trail repeats the icon's offset
+//    `.offset` is a render-only translation; it does not move the layout
+//    frame. `.background` is laid out against the *un-offset* frame, so the
+//    capsule must apply `movementOffset` itself to follow the icon.
+//
+// 5. Growing toward positive vs negative directions
+//    The capsule is pinned `.topLeading`, so a wider frame always grows
+//    rightward/downward. For leading/top (negative distance) that is already
+//    correct. For trailing/bottom the extra `-distance * progress` offset
+//    (`appliedAdjustmentOffset`) shifts it back so the tail stays behind
+//    the finger instead of running ahead of it.
+//
+// 6. Pressed-button feel
+//    `.compositingGroup()` flattens icon + trail before `.scaleEffect`, so
+//    both shrink together as one layer when touchProgress → 1.
+//
 import SwiftUI
 
 struct GestureConfig {
@@ -122,7 +167,7 @@ private struct Animator {
     var touchProgress: CGFloat = 0
 }
 
-enum GestureStyle {
+enum GestureStyle: CaseIterable {
     case leading
     case trailing
     case top
@@ -155,5 +200,17 @@ enum GestureStyle {
 }
 
 #Preview {
-    GestureTutorialDemo(style: .tap)
+    ScrollView {
+        VStack(spacing: 40) {
+            ForEach(GestureStyle.allCases, id: \.self) { style in
+                VStack {
+                    Text(String(describing: style))
+                        .font(.caption.monospaced())
+                    GestureTutorialDemo(style: style)
+                        .frame(width: 300, height: 260)
+                }
+            }
+        }
+        .padding()
+    }
 }
