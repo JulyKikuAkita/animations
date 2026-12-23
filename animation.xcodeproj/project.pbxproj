@@ -280,6 +280,7 @@
 		96726B1F2C2FD370007A4E34 /* TimePickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96726B1D2C2FD354007A4E34 /* TimePickerView.swift */; };
 		96726B212C2FD9CA007A4E34 /* Recent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96726B202C2FD9CA007A4E34 /* Recent.swift */; };
 		9673582A300C03700079492C /* ElasticCustomSegmentedControl.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96735829300C03640079492C /* ElasticCustomSegmentedControl.swift */; };
+		9678162B30DB6EEC00A10070 /* GestureStyle+Keyframe.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9678162A30DB6ED000A10070 /* GestureStyle+Keyframe.swift */; };
 		967938E630A7AA0800D5A247 /* iOS27ResizeHSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 967938E530A7AA0000D5A247 /* iOS27ResizeHSheet.swift */; };
 		967958702D2DD2EF009E74CA /* SportItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96E4DD112CFFDE1F0020261F /* SportItem.swift */; };
 		967A2D0A2F47B4A000C06A54 /* OnBoardingiOS26View.swift in Sources */ = {isa = PBXBuildFile; fileRef = 967A2D092F47B49000C06A54 /* OnBoardingiOS26View.swift */; };
@@ -873,6 +874,7 @@
 		96726B1D2C2FD354007A4E34 /* TimePickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimePickerView.swift; sourceTree = "<group>"; };
 		96726B202C2FD9CA007A4E34 /* Recent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Recent.swift; sourceTree = "<group>"; };
 		96735829300C03640079492C /* ElasticCustomSegmentedControl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ElasticCustomSegmentedControl.swift; sourceTree = "<group>"; };
+		9678162A30DB6ED000A10070 /* GestureStyle+Keyframe.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "GestureStyle+Keyframe.swift"; sourceTree = "<group>"; };
 		967938E530A7AA0000D5A247 /* iOS27ResizeHSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iOS27ResizeHSheet.swift; sourceTree = "<group>"; };
 		967958442D2DD24B009E74CA /* Habit.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Habit.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		967A2D092F47B49000C06A54 /* OnBoardingiOS26View.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnBoardingiOS26View.swift; sourceTree = "<group>"; };
@@ -1744,6 +1746,7 @@
 				965E573A2BC5086000E172B3 /* Carousel */,
 				965F26FC2D86361B00300420 /* CustomMenu */,
 				96C8D5EF2FA69125008C57D5 /* FullPageEffect */,
+				9678162930DB6EB300A10070 /* GestureAnimation */,
 				AB40B84A2C9F607800BC7747 /* Grid */,
 				9662EFC92C460E8600508B80 /* HelpView */,
 				969B8EB82F999A640081EE29 /* Keyboard */,
@@ -2178,6 +2181,14 @@
 				96726B202C2FD9CA007A4E34 /* Recent.swift */,
 			);
 			path = PomodoroFocusTimer;
+			sourceTree = "<group>";
+		};
+		9678162930DB6EB300A10070 /* GestureAnimation */ = {
+			isa = PBXGroup;
+			children = (
+				9678162A30DB6ED000A10070 /* GestureStyle+Keyframe.swift */,
+			);
+			path = GestureAnimation;
 			sourceTree = "<group>";
 		};
 		9680C91D2D6AFAB7005FC80D /* Transition */ = {
@@ -3677,6 +3688,7 @@
 				963DC1FD2D270D1E00C97334 /* CacheManager.swift in Sources */,
 				AB5C9A592E0A608C009CF684 /* iOS26+tabbarSheet.swift in Sources */,
 				968B5F9C2F22F6A3003BCF16 /* DummyChartViews.swift in Sources */,
+				9678162B30DB6EEC00A10070 /* GestureStyle+Keyframe.swift in Sources */,
 				969B8D0F2F9427ED0081EE29 /* LiquidGlassToastView+IOS26.swift in Sources */,
 				96601FF12C78085A002C91FB /* ThemeSwitcherView.swift in Sources */,
 				96EF7ABC30C2117A008D130C /* NativeSliderIOS27.swift in Sources */,
