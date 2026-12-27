@@ -6,9 +6,58 @@
 //
 // Instagram style double tap like particle effect
 //
-// 1. add SetLikePosition Modifier
-// 2. declare coordinateSpace
-// 3. add addLikeInteraction modifier to the intended content
+// Learning points for this demo
+// ─────────────────────────────────────────────────────────────────────────
+// Double tap anywhere on the content → a heart pops up at the finger, then
+// flies into the like button and shrinks to the button's size. Rapid taps
+// spawn several independent hearts ("particles").
+//
+// Usage (3 steps):
+// 1. `.setLikePosition($likePosition, space:)` on the like button
+//    → records where the hearts should fly to.
+// 2. `.coordinateSpace(.named(...))` on a common ancestor
+//    → gives the button frame and the tap point a shared origin.
+// 3. `.addLikeInteraction(likePosition, space:)` on the tappable content
+//    → installs the double tap gesture and the heart overlay.
+//
+// 1. One coordinate space for three measurements
+//    - Button frame: `onGeometryChange` + `frame(in: space)`.
+//    - Tap point: `CustomTapGesture` (Gesture/TapGesture.swift) converts the
+//      UIKit location with `context.converter.convert(globalPoint:to:)`.
+//    - Heart drawing: the overlay is drawn in the content's own frame.
+//    These only line up because the overlay's top-leading corner IS the
+//    origin of the named space (the space is applied directly around the
+//    content). Put padding/other views between them and hearts land off target.
+//
+// 2. One KeyframeAnimator per tap
+//    Every tap appends a `TapPoint` to an array; `ForEach` creates a separate
+//    `KeyframeAnimator` for it, so overlapping hearts animate independently.
+//    The point is inserted with `trigger = false` and flipped to `true` in a
+//    `Task` — the animator only runs when `trigger` *changes* after it exists.
+//    After the animation duration the point is removed (looked up by id,
+//    because earlier points may have been removed and shifted indices).
+//
+// 3. Keyframe timeline (total 0.7s — must match the `Task.sleep` duration)
+//    MoveKeyframe   0.0s  jump to start: scale 0, rotated 55°
+//    SpringKeyframe 0.3s  pop: scale 1.5, tilt -35°, rise 100pt
+//    CubicKeyframe  0.4s  fly: scale → button size, rotation/offset → 0,
+//                         resetProgress 0 → 1
+//
+// 4. `resetProgress` as a lerp between two points
+//    position = tap * (1 - p) + destination * p
+//    Keyframing a single 0...1 value and deriving the position from it keeps
+//    the destination live (reads `position.rect` every frame) instead of
+//    baking a fixed CGSize into the keyframes.
+//
+// 5. `@Animatable` macro (iOS 26+)
+//    KeyframeAnimator needs an `Animatable` value. The macro synthesizes
+//    `animatableData` for every stored property, replacing the hand-written
+//    `AnimatablePair` boilerplate.
+//
+// 6. Callback contract: `action(animationCompleted:)`
+//    `false` fires on tap (start), `true` fires when the heart lands. The demo
+//    uses this to fill the like button only after the heart reaches it.
+//    `extendEffectLifeTime` delays removal so the heart lingers on the button.
 @preconcurrency import SwiftUI
 
 /// Double tap on the image to show the animation
@@ -69,7 +118,9 @@ struct LikeParticleEffectDemo: View {
 }
 
 struct LikeParticlePosition {
+    /// Like button frame in the shared named coordinate space.
     var rect: CGRect = .zero
+    /// Extra seconds the heart stays on screen after landing.
     var extendEffectLifeTime: CGFloat = 0
 }
 
@@ -116,6 +167,8 @@ private struct LikeParticleEffectModifier: ViewModifier {
                     let id = UUID().uuidString
                     tapPoints.append(.init(id: id, value: point))
 
+                    // Deferred so the KeyframeAnimator is created with trigger == false first;
+                    // flipping it in the same update would give the animator no change to react to.
                     Task {
                         guard let index = tapPoints.firstIndex(where: { $0.id == id }) else { return }
                         tapPoints[index].trigger = true
@@ -126,6 +179,7 @@ private struct LikeParticleEffectModifier: ViewModifier {
                     }
                 }
             ).overlay {
+                // Hearts must not swallow taps meant for the content or its buttons.
                 animationView()
                     .allowsHitTesting(false)
             }
@@ -137,6 +191,8 @@ private struct LikeParticleEffectModifier: ViewModifier {
             ForEach(tapPoints) { point in
                 KeyframeAnimator(initialValue: Animator(), trigger: point.trigger) { animator in
                     let resetProgress = animator.resetProgress
+                    // -40 = half of the 80pt heart frame, so the heart is centered on the
+                    // point (the ZStack lays out from top-leading).
                     let destinationPosition = CGSize(
                         width: position.rect.midX - 40,
                         height: position.rect.midY - 40
@@ -168,6 +224,7 @@ private struct LikeParticleEffectModifier: ViewModifier {
                         offset: .init(width: 0, height: -100)
                     ), duration: 0.3, spring: .snappy)
 
+                    // Shrink the 80pt heart to match the like button's size.
                     let fitScale: CGFloat = min(position.rect.width / 80, position.rect.height / 80)
                     CubicKeyframe(Animator(
                         rotation: .degrees(0),
