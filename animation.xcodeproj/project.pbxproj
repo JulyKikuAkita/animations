@@ -281,6 +281,9 @@
 		96726B212C2FD9CA007A4E34 /* Recent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96726B202C2FD9CA007A4E34 /* Recent.swift */; };
 		9673582A300C03700079492C /* ElasticCustomSegmentedControl.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96735829300C03640079492C /* ElasticCustomSegmentedControl.swift */; };
 		9678162B30DB6EEC00A10070 /* GestureStyle+Keyframe.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9678162A30DB6ED000A10070 /* GestureStyle+Keyframe.swift */; };
+		967817E030E1A4C100A10070 /* DoubleTapLikeParticleIOS27.swift in Sources */ = {isa = PBXBuildFile; fileRef = 967817DF30E1A49700A10070 /* DoubleTapLikeParticleIOS27.swift */; };
+		967817E230E1AA2200A10070 /* TapGesture.swift in Sources */ = {isa = PBXBuildFile; fileRef = 967817E130E1AA1C00A10070 /* TapGesture.swift */; };
+		967817E330E1AA2200A10070 /* TapGesture.swift in Sources */ = {isa = PBXBuildFile; fileRef = 967817E130E1AA1C00A10070 /* TapGesture.swift */; };
 		967938E630A7AA0800D5A247 /* iOS27ResizeHSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 967938E530A7AA0000D5A247 /* iOS27ResizeHSheet.swift */; };
 		967958702D2DD2EF009E74CA /* SportItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96E4DD112CFFDE1F0020261F /* SportItem.swift */; };
 		967A2D0A2F47B4A000C06A54 /* OnBoardingiOS26View.swift in Sources */ = {isa = PBXBuildFile; fileRef = 967A2D092F47B49000C06A54 /* OnBoardingiOS26View.swift */; };
@@ -875,6 +878,8 @@
 		96726B202C2FD9CA007A4E34 /* Recent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Recent.swift; sourceTree = "<group>"; };
 		96735829300C03640079492C /* ElasticCustomSegmentedControl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ElasticCustomSegmentedControl.swift; sourceTree = "<group>"; };
 		9678162A30DB6ED000A10070 /* GestureStyle+Keyframe.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "GestureStyle+Keyframe.swift"; sourceTree = "<group>"; };
+		967817DF30E1A49700A10070 /* DoubleTapLikeParticleIOS27.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DoubleTapLikeParticleIOS27.swift; sourceTree = "<group>"; };
+		967817E130E1AA1C00A10070 /* TapGesture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TapGesture.swift; sourceTree = "<group>"; };
 		967938E530A7AA0000D5A247 /* iOS27ResizeHSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iOS27ResizeHSheet.swift; sourceTree = "<group>"; };
 		967958442D2DD24B009E74CA /* Habit.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Habit.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		967A2D092F47B49000C06A54 /* OnBoardingiOS26View.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnBoardingiOS26View.swift; sourceTree = "<group>"; };
@@ -1810,6 +1815,7 @@
 		9621DB142BEDDD6100183CB7 /* Gesture */ = {
 			isa = PBXGroup;
 			children = (
+				967817E130E1AA1C00A10070 /* TapGesture.swift */,
 				96ACBF022C350BFA004F3070 /* DraggablePanGesture.swift */,
 				963B9CFC2D549D3500453320 /* HorizontalPanGesture.swift */,
 				96A9D00E307A0FAC001C1CC3 /* LongPressGesture.swift */,
@@ -2534,6 +2540,7 @@
 		96F9A6EB2B9FACC900FD6900 /* Button */ = {
 			isa = PBXGroup;
 			children = (
+				967817DF30E1A49700A10070 /* DoubleTapLikeParticleIOS27.swift */,
 				96380C68303B8FAD0043AD6D /* PickerParticleEffectIOS27.swift */,
 				96F9A6EC2B9FACE100FD6900 /* CustomButton.swift */,
 				96E948F32D8B8C0D00B257B4 /* SpinnerButton.swift */,
@@ -3278,7 +3285,7 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
 				LastSwiftUpdateCheck = 2610;
-				LastUpgradeCheck = 1510;
+				LastUpgradeCheck = 2720;
 				TargetAttributes = {
 					9604D1B42DE3A62E0087AB24 = {
 						CreatedOnToolsVersion = 16.3;
@@ -3673,6 +3680,7 @@
 				961BD74A2CA4C17C005ABFD6 /* UIImage+Color.swift in Sources */,
 				96921B8B2D6FC19000326523 /* BookCardView.swift in Sources */,
 				964A321F309BCA9A00D8EC5E /* SpotlightAnimation.swift in Sources */,
+				967817E230E1AA2200A10070 /* TapGesture.swift in Sources */,
 				961D2EBD3023168300D3B1EC /* TimelineSliderIOS27.swift in Sources */,
 				ABAA1BA22E73BCD4003535CF /* CustomList+iOS26.swift in Sources */,
 				9621DC8F2BF1E9AD00183CB7 /* SwipeActionDemoView.swift in Sources */,
@@ -3724,6 +3732,7 @@
 				96BCDFDD2CC8C05B00A7CBFF /* UniversalOverlayView.swift in Sources */,
 				96AC82F42C8BAC2000ABBE78 /* SideBarView.swift in Sources */,
 				96921B8C2D6FC1BA00326523 /* TransparentBlurView.swift in Sources */,
+				967817E030E1A4C100A10070 /* DoubleTapLikeParticleIOS27.swift in Sources */,
 				9682B6CE2CB1D070003D917F /* Grid+PanGestureView.swift in Sources */,
 				9658510B2C90ED3E00003266 /* CustomTextFieldWithKeyboard.swift in Sources */,
 				964A245A30808B7A00D8EC5E /* OnBoarding27.swift in Sources */,
@@ -4105,6 +4114,7 @@
 				96D5384F2F58C33700EA2DFC /* PhotoGridViewIos26+TransitionEffect.swift in Sources */,
 				96726B172C2FA8AA007A4E34 /* TimerHomeView.swift in Sources */,
 				9621DC922BF1EDB100183CB7 /* ActionModel.swift in Sources */,
+				967817E330E1AA2200A10070 /* TapGesture.swift in Sources */,
 				96352D502C0ED814001AD2FD /* CreditCard.swift in Sources */,
 				9621DC5F2BEF3F1B00183CB7 /* DemoView.swift in Sources */,
 				968B5F9B2F22F6A3003BCF16 /* DummyChartViews.swift in Sources */,
@@ -4605,6 +4615,7 @@
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
@@ -4665,6 +4676,7 @@
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
